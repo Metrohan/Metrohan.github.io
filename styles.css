@@ -313,6 +313,8 @@ h2.section-title {
 
 .social-row {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 12px;
   margin-top: 28px;
 }
@@ -594,6 +596,10 @@ h2.section-title {
 .post-row:hover h3 { color: var(--accent); }
 
 .post-row p { color: var(--fg-dim); font-size: 0.875rem; }
+
+@media (max-width: 540px) {
+  #publications .post-row { flex-direction: column; gap: 6px; }
+}
 
 .post-tag {
   font-family: var(--font-mono);
