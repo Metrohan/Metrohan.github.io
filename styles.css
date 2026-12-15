@@ -142,7 +142,7 @@ h2.section-title {
 
 .nav-links {
   display: flex;
-  gap: 28px;
+  gap: 20px;
   list-style: none;
 }
 
@@ -155,6 +155,32 @@ h2.section-title {
 .nav-links a:hover,
 .nav-links a.active { color: var(--fg); }
 
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.language-switch {
+  display: flex;
+  padding: 2px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font: 0.75rem var(--font-mono);
+}
+
+.language-switch > * {
+  padding: 7px 8px;
+  border-radius: 3px;
+}
+
+.language-switch a { color: var(--fg-dim); }
+.language-switch a:hover { color: var(--fg); }
+.language-switch [aria-current] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
 .nav-toggle {
   display: none;
   background: none;
@@ -164,7 +190,7 @@ h2.section-title {
   padding: 8px;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .nav-links {
     position: fixed;
     inset: 64px 0 auto 0;
@@ -175,7 +201,10 @@ h2.section-title {
     padding: 8px var(--gutter) 16px;
     transform: translateY(-8px);
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
     transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
   }
   .nav-links.open {
@@ -697,12 +726,12 @@ footer {
    Scroll reveal — restrained: quick, small, once
    ========================================================= */
 
-.reveal {
+.has-reveal .reveal {
   opacity: 0;
   transform: translateY(10px);
   transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
 }
-.reveal.in { opacity: 1; transform: translateY(0); }
+.has-reveal .reveal.in { opacity: 1; transform: translateY(0); }
 
 /* =========================================================
    Back to top

@@ -9,9 +9,15 @@
   <meta property="og:title" content="Metrohan">
   <meta property="og:description" content="Backend, Linux ve gömülü sistemler geliştiriyorum. Biyomedikal mühendisliği alanında yüksek lisans yapıyorum.">
   <meta property="og:image" content="https://metrohan.github.io/assets/preview.png">
-  <meta property="og:url" content="https://metrohan.github.io">
+  <meta property="og:url" content="https://metrohan.github.io/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:type" content="website">
 
+  <link rel="canonical" href="https://metrohan.github.io/">
+  <link rel="alternate" hreflang="tr" href="https://metrohan.github.io/">
+  <link rel="alternate" hreflang="en" href="https://metrohan.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://metrohan.github.io/">
   <link rel="stylesheet" href="styles.css" />
   <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
 </head>
@@ -21,7 +27,7 @@
   <nav class="nav">
     <div class="wrap">
       <a href="#top" class="nav-brand"><span class="nav-dot" aria-hidden="true"></span>metrohan</a>
-      <ul class="nav-links">
+      <ul class="nav-links" id="site-nav">
         <li><a href="#about">Hakkımda</a></li>
         <li><a href="#journey">Yolculuk</a></li>
         <li><a href="#stack">Yetkinlikler</a></li>
@@ -31,9 +37,15 @@
         <li><a href="#writing">Yazılar</a></li>
         <li><a href="#contact">İletişim</a></li>
       </ul>
-      <button class="nav-toggle" aria-label="Menüyü aç/kapat" aria-expanded="false">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-      </button>
+      <div class="nav-actions">
+        <div class="language-switch" role="group" aria-label="Dil seçimi">
+          <span aria-current="true" lang="tr" aria-label="Türkçe">TR</span>
+          <a data-language-switch href="./en/" lang="en" hreflang="en" aria-label="English">EN</a>
+        </div>
+        <button class="nav-toggle" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="site-nav">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
     </div>
   </nav>
 
@@ -333,10 +345,10 @@
       </div>
 
       <div class="stat-row reveal">
-        <div class="stat-cell"><span class="num" id="githubRepos">–</span><span class="label">public repo</span></div>
-        <div class="stat-cell"><span class="num" id="githubStars">–</span><span class="label">star</span></div>
-        <div class="stat-cell"><span class="num" id="githubFollowers">–</span><span class="label">follower</span></div>
-        <div class="stat-cell"><span class="num" id="githubCommits">–</span><span class="label">son 30 gün commit</span></div>
+        <div class="stat-cell"><span class="num" id="githubRepos">–</span><span class="label">açık depo</span></div>
+        <div class="stat-cell"><span class="num" id="githubStars">–</span><span class="label">yıldız</span></div>
+        <div class="stat-cell"><span class="num" id="githubFollowers">–</span><span class="label">takipçi</span></div>
+        <div class="stat-cell"><span class="num" id="githubCommits">–</span><span class="label">son 30 günde commit</span></div>
       </div>
 
       <div class="activity-log reveal" id="githubActivity">
@@ -469,7 +481,7 @@
           <button type="submit" class="form-submit" id="submitBtn">
             <span id="submitText">Gönder</span>
           </button>
-          <div class="form-message" id="formMessage"></div>
+          <div class="form-message" id="formMessage" role="status"></div>
         </form>
       </div>
     </div>

@@ -2,8 +2,69 @@
    metrohan.github.io — vanilla JS only.
    ========================================================= */
 
+const translations = {
+  tr: {
+    messageLength: 'Mesaj en az 10 karakter olmalı.',
+    messageWords: 'Mesaj en az 3 kelime içermeli.',
+    repeatedCharacters: 'Çok fazla tekrarlayan karakter var.',
+    repeatedWord: 'Bir kelime çok fazla tekrarlanıyor.',
+    numericSequence: 'Mesajda uzun bir sayı dizisi var.',
+    validMessage: 'Mesaj iyi görünüyor.',
+    validationIntro: 'Lütfen şunları düzelt',
+    sending: 'Gönderiliyor…',
+    sent: 'Teşekkürler, mesajın ulaştı. En kısa sürede dönüş yapacağım.',
+    sendFailed: 'Form gönderilemedi.',
+    emailDirectly: 'Doğrudan e-posta gönder',
+    send: 'Gönder',
+    contactSubject: 'Portfolyo iletişim',
+    name: 'İsim',
+    email: 'E-posta',
+    noActivity: 'Son 90 günde herkese açık aktivite yok.',
+    activityUnavailable: 'GitHub aktivitesi yüklenemedi.',
+    activity: 'aktivite',
+    events: {
+      PushEvent: 'push',
+      CreateEvent: 'oluşturma',
+      ForkEvent: 'fork',
+      WatchEvent: 'yıldız',
+      PullRequestEvent: 'PR',
+      IssuesEvent: 'issue',
+    },
+  },
+  en: {
+    messageLength: 'Enter at least 10 characters.',
+    messageWords: 'Enter at least 3 words.',
+    repeatedCharacters: 'The message contains too many repeated characters.',
+    repeatedWord: 'A word appears too many times.',
+    numericSequence: 'The message contains a long sequence of digits.',
+    validMessage: 'Your message looks good.',
+    validationIntro: 'Please fix the following',
+    sending: 'Sending…',
+    sent: 'Thanks for your message. I’ll get back to you as soon as I can.',
+    sendFailed: 'The form could not be submitted.',
+    emailDirectly: 'Send an email directly',
+    send: 'Send',
+    contactSubject: 'Portfolio contact',
+    name: 'Name',
+    email: 'Email',
+    noActivity: 'No public activity in the last 90 days.',
+    activityUnavailable: 'GitHub activity could not be loaded.',
+    activity: 'activity',
+    events: {
+      PushEvent: 'push',
+      CreateEvent: 'create',
+      ForkEvent: 'fork',
+      WatchEvent: 'star',
+      PullRequestEvent: 'PR',
+      IssuesEvent: 'issue',
+    },
+  },
+};
+const copy = translations[document.documentElement.lang] ?? translations.tr;
+
 document.addEventListener('DOMContentLoaded', () => {
   initNav();
+  initLanguageSwitch();
   initSpine();
   initReveal();
   initBackToTop();
@@ -22,7 +83,10 @@ function initNav() {
       toggle.setAttribute('aria-expanded', String(open));
     });
     links.querySelectorAll('a').forEach((a) =>
-      a.addEventListener('click', () => links.classList.remove('open'))
+      a.addEventListener('click', () => {
+        links.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      })
     );
   }
 
@@ -46,6 +110,21 @@ function initNav() {
     { rootMargin: '-45% 0px -50% 0px' }
   );
   sections.forEach((s) => observer.observe(s));
+}
+
+function initLanguageSwitch() {
+  const link = document.querySelector('[data-language-switch]');
+  if (!link) return;
+
+  const destination = new URL(link.href);
+  function carrySection() {
+    const hash = window.location.hash;
+    destination.hash = document.getElementById(hash.slice(1)) ? hash : '';
+    link.href = destination.href;
+  }
+
+  carrySection();
+  window.addEventListener('hashchange', carrySection);
 }
 
 /* ---------- Spine fill: the one signature scroll-linked device ---------- */
@@ -88,6 +167,7 @@ function initReveal() {
     },
     { threshold: 0.1, rootMargin: '0px 0px -60px 0px' }
   );
+  document.documentElement.classList.add('has-reveal');
   items.forEach((el) => observer.observe(el));
 }
 
@@ -108,21 +188,21 @@ function detectGibberish(text) {
   const errors = [];
   const clean = text.trim().replace(/\s+/g, ' ');
 
-  if (clean.length < 10) errors.push('Mesaj en az 10 karakter olmalı.');
+  if (clean.length < 10) errors.push(copy.messageLength);
 
   const words = clean.split(' ').filter(Boolean);
-  if (words.length < 3) errors.push('Mesaj en az 3 kelime içermeli.');
+  if (words.length < 3) errors.push(copy.messageWords);
 
-  if (/(.)\1{4,}/.test(clean)) errors.push('Çok fazla tekrarlayan karakter var.');
+  if (/(.)\1{4,}/.test(clean)) errors.push(copy.repeatedCharacters);
 
   const counts = {};
   words.forEach((w) => {
     const key = w.toLowerCase().replace(/[^\wğüşıöç]/gi, '');
     if (key.length > 2) counts[key] = (counts[key] || 0) + 1;
   });
-  if (Object.values(counts).some((c) => c > 4)) errors.push('Çok fazla tekrarlayan kelime var.');
+  if (Object.values(counts).some((c) => c > 4)) errors.push(copy.repeatedWord);
 
-  if (/[0-9]{6,}/.test(clean)) errors.push('Anlamsız sayı dizisi var gibi görünüyor.');
+  if (/[0-9]{6,}/.test(clean)) errors.push(copy.numericSequence);
 
   return { isValid: errors.length === 0, errors };
 }
@@ -161,7 +241,7 @@ function initContactForm() {
       t = setTimeout(() => {
         if (!this.value.trim()) return setFieldState(wrapper, hint, 'idle', '');
         const { isValid, errors } = detectGibberish(this.value);
-        setFieldState(wrapper, hint, isValid ? 'valid' : 'invalid', isValid ? 'Mesaj iyi görünüyor.' : errors[0]);
+        setFieldState(wrapper, hint, isValid ? 'valid' : 'invalid', isValid ? copy.validMessage : errors[0]);
       }, 400);
     });
   }
@@ -178,12 +258,12 @@ function initContactForm() {
 
     const { isValid, errors } = detectGibberish(data.message || '');
     if (!isValid) {
-      showMessage(`Lütfen şunları düzelt:<br>${errors.join('<br>')}`, 'error');
+      showMessage(`${copy.validationIntro}<br>${errors.join('<br>')}`, 'error');
       return;
     }
 
     submitBtn.disabled = true;
-    submitText.textContent = 'Gönderiliyor…';
+    submitText.textContent = copy.sending;
 
     try {
       const response = await fetch('https://formspree.io/f/mldladjo', {
@@ -192,19 +272,19 @@ function initContactForm() {
         body: JSON.stringify(data),
       });
       if (!response.ok) throw new Error('Formspree request failed');
-      showMessage('Teşekkürler, mesajın ulaştı. En kısa sürede dönüş yapacağım.', 'success');
+      showMessage(copy.sent, 'success');
       form.reset();
     } catch (err) {
       console.error(err);
-      const subject = encodeURIComponent(`Portfolio Contact: ${data.subject || ''}`);
+      const subject = encodeURIComponent(`${copy.contactSubject}: ${data.subject || ''}`);
       const body = encodeURIComponent(
-        `İsim: ${data.firstName || ''} ${data.lastName || ''}\nE-posta: ${data.email || ''}\n\n${data.message || ''}`
+        `${copy.name}: ${data.firstName || ''} ${data.lastName || ''}\n${copy.email}: ${data.email || ''}\n\n${data.message || ''}`
       );
       const mailto = `mailto:metehangnen@gmail.com?subject=${subject}&body=${body}`;
-      showMessage(`Form gönderilemedi. <a href="${mailto}" style="text-decoration:underline">Doğrudan mail göndermek için tıkla</a>.`, 'error');
+      showMessage(`${copy.sendFailed} <a href="${mailto}" style="text-decoration:underline">${copy.emailDirectly}</a>.`, 'error');
     } finally {
       submitBtn.disabled = false;
-      submitText.textContent = 'Gönder';
+      submitText.textContent = copy.send;
     }
   });
 }
@@ -257,7 +337,21 @@ async function loadGitHubData() {
     starEl.textContent = '—';
     followerEl.textContent = '—';
     commitEl.textContent = '—';
+    showActivityStatus(document.getElementById('githubActivity'), copy.activityUnavailable);
   }
+}
+
+function showActivityStatus(container, message) {
+  if (!container) return;
+  const row = document.createElement('div');
+  row.className = 'activity-row';
+  const date = document.createElement('span');
+  date.className = 'mono';
+  date.textContent = '—';
+  const status = document.createElement('span');
+  status.textContent = message;
+  row.append(date, status);
+  container.replaceChildren(row);
 }
 
 async function loadActivity(username) {
@@ -269,15 +363,6 @@ async function loadActivity(username) {
     const events = await res.json();
     container.innerHTML = '';
 
-    const verbByType = {
-      PushEvent: 'push',
-      CreateEvent: 'create',
-      ForkEvent: 'fork',
-      WatchEvent: 'star',
-      PullRequestEvent: 'pr',
-      IssuesEvent: 'issue',
-    };
-
     events.slice(0, 6).forEach((event) => {
       const row = document.createElement('div');
       row.className = 'activity-row';
@@ -288,7 +373,7 @@ async function loadActivity(username) {
 
       const verbSpan = document.createElement('span');
       verbSpan.className = 'verb mono';
-      verbSpan.textContent = verbByType[event.type] || 'activity';
+      verbSpan.textContent = copy.events[event.type] ?? copy.activity;
 
       const repoLink = document.createElement('a');
       repoLink.className = 'repo';
@@ -301,17 +386,9 @@ async function loadActivity(username) {
       container.appendChild(row);
     });
 
-    if (!events.length) {
-      const row = document.createElement('div');
-      row.className = 'activity-row';
-      row.innerHTML = '<span class="mono">—</span><span>Son 90 günde public aktivite yok.</span>';
-      container.appendChild(row);
-    }
-  } catch (err) {
-    const row = document.createElement('div');
-    row.className = 'activity-row';
-    row.innerHTML = '<span class="mono">—</span><span>Aktivite yüklenemedi.</span>';
-    container.appendChild(row);
+    if (!events.length) showActivityStatus(container, copy.noActivity);
+  } catch {
+    showActivityStatus(container, copy.activityUnavailable);
   }
 }
 
