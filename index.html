@@ -203,65 +203,123 @@
     <div class="wrap">
       <div class="section-head">
         <h2 class="section-title reveal">Projelerim</h2>
-        <p class="section-lede reveal">Yaptığım bazı projeler — açık kaynak, gömülü sistemler ve biyomedikal AI arasında.</p>
       </div>
 
       <div class="project-grid">
+        <article class="project-card featured reveal">
+          <div class="project-media">
+            <img src="./assets/projects/eventradar.webp" alt="EventRadar’ın etkinlik arama ekranı ve yaklaşan etkinlikler" width="1200" height="750" loading="lazy" decoding="async">
+          </div>
+          <div class="project-body">
+            <h3>EventRadar</h3>
+            <p>Türkiye’deki teknoloji etkinliklerini tek yerde toplayan açık kaynak platform. Etkinlikleri filtreleyebilir, takvime ekleyebilir veya RSS üzerinden takip edebilirsin.</p>
+            <div class="project-tags"><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">PostgreSQL</span></div>
+            <div class="project-links">
+              <a class="btn primary" href="https://eventradar.dev/" target="_blank" rel="noopener">Siteyi aç</a>
+              <a class="btn" href="https://github.com/Metrohan/eventradar.dev" target="_blank" rel="noopener" aria-label="EventRadar GitHub deposu">GitHub</a>
+            </div>
+          </div>
+        </article>
 
         <article class="project-card featured reveal">
-          <div class="project-media"><img src="./assets/eventradar.png" alt="eventradar.dev ekran görüntüsü" loading="lazy"></div>
+          <div class="project-media">
+            <img src="./assets/projects/melodai.webp" alt="MelodAI Studio’da beste ayarları ve piyano rulosu" width="1200" height="767" loading="lazy" decoding="async">
+          </div>
           <div class="project-body">
-            <h3>eventradar.dev</h3>
-            <p>TechEventRadar, Türkiye'deki bootcamp, hackathon, seminer ve kariyer etkinliklerini bir araya getiren açık kaynak platform. Etkinlikleri filtreleyebilir, takvime ekleyebilir veya RSS üzerinden takip edebilirsin.</p>
-            <div class="project-tags">
-              <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">React</span>
-              <span class="tag">Vite</span><span class="tag">Docker</span><span class="tag">PostgreSQL</span><span class="tag">Selenium</span>
-            </div>
+            <h3>MelodAI</h3>
+            <p>2.0 alfa sürümündeki yerel beste stüdyosu. Kısa MIDI varyasyonları üretir ve A/B dinleme tercihlerinle sonraki önerileri sıralar.</p>
+            <div class="project-tags"><span class="tag">Python</span><span class="tag">MIDI</span><span class="tag">SQLite</span></div>
             <div class="project-links">
-              <a class="btn primary" href="https://eventradar.dev/" target="_blank" rel="noopener">Site</a>
-              <a class="btn" href="https://github.com/Metrohan/eventradar.dev" target="_blank" rel="noopener">GitHub</a>
+              <a class="btn primary" href="https://github.com/Metrohan/MelodAI/releases/tag/v2.0.0-alpha.1" target="_blank" rel="noopener">Alfa sürümü</a>
+              <a class="btn" href="https://github.com/Metrohan/MelodAI" target="_blank" rel="noopener" aria-label="MelodAI GitHub deposu">GitHub</a>
             </div>
           </div>
         </article>
 
-        <article class="project-card compact reveal">
-          <div class="project-media"><img src="./assets/gxfp5130-linux.png" alt="gxfp5130-linux ekran görüntüsü" loading="lazy"></div>
+        <article class="project-card reveal">
+          <div class="project-media">
+            <img src="./assets/projects/zabit.webp" alt="Zabıt kontrol panelinde toplantı kaydı ve ses ayarları" width="960" height="600" loading="lazy" decoding="async">
+          </div>
+          <div class="project-body">
+            <h3>Zabıt</h3>
+            <p>Toplantı sesini kaydeder, Whisper ile yerelde yazıya döker ve Obsidian için Markdown notu üretir.</p>
+            <div class="project-tags"><span class="tag">Python</span><span class="tag">Whisper</span><span class="tag">Obsidian</span></div>
+            <div class="project-links">
+              <a class="btn" href="https://github.com/Metrohan/Zabit" target="_blank" rel="noopener" aria-label="Zabıt GitHub deposu">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-media contain">
+            <img src="./assets/projects/muhur.webp" alt="Mühür’ün Windows uygulamasında örnek kayıtların yer aldığı yerel kasa" width="960" height="512" loading="lazy" decoding="async">
+          </div>
+          <div class="project-body">
+            <h3>Mühür</h3>
+            <p>Yerel kasa ve kendi sunucunda eşitleme seçenekleri sunan açık kaynak parola ve TOTP yöneticisi.</p>
+            <div class="project-tags"><span class="tag">Rust</span><span class="tag">TOTP</span></div>
+            <div class="project-links">
+              <a class="btn" href="https://github.com/Metrohan/muhur" target="_blank" rel="noopener" aria-label="Mühür GitHub deposu">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-media">
+            <img src="./assets/projects/daynode.webp" alt="Daynode ana sayfasında proje öncelikleri, yapışkan notlar ve görevler" width="960" height="600" loading="lazy" decoding="async">
+          </div>
+          <div class="project-body">
+            <h3>Daynode</h3>
+            <p>Görevleri, Markdown notlarını ve haftalık planı bir araya getiren, kendi sunucunda çalıştırabileceğin bir uygulama.</p>
+            <div class="project-tags"><span class="tag">Rust</span><span class="tag">HTMX</span><span class="tag">SQLite</span></div>
+            <div class="project-links">
+              <a class="btn" href="https://github.com/Metrohan/daynode" target="_blank" rel="noopener" aria-label="Daynode GitHub deposu">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-media contain light">
+            <img src="./assets/projects/gxfp5130-linux.webp" alt="Goodix parmak izi sürücüsünü çalıştıran Huawei MateBook’un proje kapağı" width="960" height="480" loading="lazy" decoding="async">
+          </div>
           <div class="project-body">
             <h3>gxfp5130-linux</h3>
-            <p>Huawei MateBook dizüstü bilgisayarlardaki Goodix GXFP5130 parmak izi sensörü için Linux kernel driver, libfprint entegrasyonu ve PAM kurulumu.</p>
-            <div class="project-tags"><span class="tag">C</span><span class="tag">C++</span><span class="tag">Linux Kernel</span><span class="tag">Python</span></div>
+            <p>Huawei MateBook’lardaki Goodix GXFP5130 parmak izi sensörü için Linux sürücüsü, libfprint entegrasyonu ve PAM kurulumu.</p>
+            <div class="project-tags"><span class="tag">C</span><span class="tag">Linux</span><span class="tag">libfprint</span></div>
             <div class="project-links">
-              <a class="btn" href="https://github.com/Metrohan/gxfp5130-linux" target="_blank" rel="noopener">GitHub</a>
+              <a class="btn" href="https://github.com/Metrohan/gxfp5130-linux" target="_blank" rel="noopener" aria-label="gxfp5130-linux GitHub deposu">GitHub</a>
             </div>
           </div>
         </article>
 
-        <article class="project-card compact reveal">
-          <div class="project-media locked">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-            <span class="mono">Özel kurumsal proje</span>
-          </div>
+        <article class="project-card reveal">
+          <figure class="project-media">
+            <img src="./assets/projects/cerahis.webp" alt="Koyu zeminde paslanmaz çelik cerrahi pensler" width="960" height="600" loading="lazy" decoding="async">
+            <figcaption>Temsili görsel</figcaption>
+          </figure>
           <div class="project-body">
             <h3>CERAHİS</h3>
-            <p>Cerrahi aletleri tanımlamak, hasar incelemesini desteklemek ve envanteri takip etmek için geliştirdiğimiz bitirme projesi. Gömülü görüntüleme düzeneğini, bilgisayarlı görü modellerini ve React raporlama arayüzünü bir araya getirdik.</p>
-            <div class="project-tags">
-              <span class="tag">YOLO11</span><span class="tag">FastAPI</span><span class="tag">React</span>
-              <span class="tag">Raspberry Pi</span><span class="tag">Computer Vision</span><span class="tag">Medical AI</span>
+            <p>Cerrahi aletleri tanımlamak, hasar incelemesini desteklemek ve envanteri takip etmek için geliştirdiğimiz bitirme projesi.</p>
+            <div class="project-tags"><span class="tag">YOLO11</span><span class="tag">FastAPI</span><span class="tag">Raspberry Pi</span></div>
+            <div class="project-links">
+              <a class="btn" href="https://tiptekno.net/tr/scientific-program/" target="_blank" rel="noopener">Kongre programı</a>
             </div>
-            <div class="project-links"><span class="btn disabled">Özel repository</span></div>
           </div>
         </article>
 
-        <article class="project-card compact reveal">
-          <div class="project-media"><img src="./assets/crowpanel-hmi.jpg" alt="CrowPanel HMI ekran görüntüsü" loading="lazy"></div>
+        <article class="project-card reveal">
+          <div class="project-media">
+            <img src="./assets/projects/crowpanel.webp" alt="Kamera önizlemesini gösteren fiziksel CrowPanel HMI ekranı" width="960" height="600" loading="lazy" decoding="async">
+          </div>
           <div class="project-body">
-            <h3>CrowPanel7.0inchESPHMIDisplay</h3>
-            <p>ESP32-S3 tabanlı CrowPanel HMI için gerçek zamanlı JPEG görüntü aktarımı (USB-Serial üzerinden 2 Mbps) ve LVGL tabanlı kullanıcı arayüzü örnekleri.</p>
-            <div class="project-tags"><span class="tag">ESP32</span><span class="tag">C</span><span class="tag">C++</span></div>
-            <div class="project-links"><a class="btn" href="https://github.com/Metrohan/CrowPanel7.0inchESPHMIDisplay" target="_blank" rel="noopener">GitHub</a></div>
+            <h3>CrowPanel HMI</h3>
+            <p>ESP32-S3 tabanlı 7 inç ekrana USB seri bağlantı üzerinden gerçek zamanlı görüntü aktarımı ve LVGL arayüz örnekleri.</p>
+            <div class="project-tags"><span class="tag">ESP32-S3</span><span class="tag">C++</span><span class="tag">LVGL</span></div>
+            <div class="project-links">
+              <a class="btn" href="https://github.com/Metrohan/CrowPanel7.0inchESPHMIDisplay" target="_blank" rel="noopener" aria-label="CrowPanel HMI GitHub deposu">GitHub</a>
+            </div>
           </div>
         </article>
-
       </div>
     </div>
   </section>
@@ -272,25 +330,6 @@
       <div class="section-head">
         <h2 class="section-title reveal">Açık kaynak ve GitHub aktivitesi</h2>
         <p class="section-lede reveal"><a href="https://github.com/Metrohan" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline">GitHub profilim ve tüm açık depolar</a></p>
-      </div>
-
-      <div class="oss-grid">
-        <a class="oss-card reveal" href="https://github.com/Metrohan/MelodAI" target="_blank" rel="noopener">
-          <h3>MelodAI</h3>
-          <p>Kısa MIDI besteleri üreten, dinleme ve A/B tercihleriyle sonraki önerileri sıralayan yerel beste stüdyosu. 2.0 alfa.</p>
-        </a>
-        <a class="oss-card reveal" href="https://github.com/Metrohan/Zabit" target="_blank" rel="noopener">
-          <h3>Zabıt</h3>
-          <p>Toplantı sesini kaydeden, Whisper ile yerelde yazıya döken ve Obsidian için Markdown notları üreten araç.</p>
-        </a>
-        <a class="oss-card reveal" href="https://github.com/Metrohan/muhur" target="_blank" rel="noopener">
-          <h3>Mühür</h3>
-          <p>Yerel kasa ve kendi sunucunda eşitleme seçenekleri sunan açık kaynak parola ve TOTP yöneticisi.</p>
-        </a>
-        <a class="oss-card reveal" href="https://github.com/Metrohan/daynode" target="_blank" rel="noopener">
-          <h3>Daynode</h3>
-          <p>Görevleri, Markdown notlarını ve haftalık planı bir araya getiren, kendi sunucunda çalıştırabileceğin bir uygulama.</p>
-        </a>
       </div>
 
       <div class="stat-row reveal">
